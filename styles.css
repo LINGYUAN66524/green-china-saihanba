@@ -1515,3 +1515,176 @@ button {
     padding: 24px;
   }
 }
+
+/* ---------- Bilingual Header & Chinese Typography ---------- */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 230, 0.2);
+  background: rgba(244, 239, 230, 0.05);
+}
+
+.lang-btn {
+  min-width: 34px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-light-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink-light);
+  background: rgba(244, 239, 230, 0.09);
+}
+
+.lang-btn.active,
+.lang-btn[aria-pressed="true"] {
+  color: var(--pine-950);
+  background: var(--ochre-400);
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--ochre-400);
+  outline-offset: 3px;
+}
+
+html[lang="zh-CN"] {
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-sans: "Noto Sans SC", "Plus Jakarta Sans", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+html[lang="zh-CN"] .hero-title {
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+}
+
+html[lang="zh-CN"] .hero-title em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+html[lang="zh-CN"] .section-title {
+  font-size: clamp(2.15rem, 4vw, 3.15rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+html[lang="zh-CN"] .section-title em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+html[lang="zh-CN"] .un-quote {
+  font-style: normal;
+}
+
+html[lang="zh-CN"] .mono-kicker,
+html[lang="zh-CN"] .mono-tag,
+html[lang="zh-CN"] .btn,
+html[lang="zh-CN"] .pill-btn,
+html[lang="zh-CN"] .preset-btn,
+html[lang="zh-CN"] .tl-year,
+html[lang="zh-CN"] .tl-label,
+html[lang="zh-CN"] .bp-index {
+  font-family: var(--font-sans);
+  letter-spacing: 0.08em;
+}
+
+html[lang="zh-CN"] .main-nav a {
+  font-family: var(--font-sans);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 1080px) {
+  .header-inner {
+    gap: 12px;
+  }
+  .main-nav {
+    gap: 16px;
+  }
+  .sound-btn {
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 980px) {
+  .sound-label {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .main-nav {
+    display: none;
+  }
+  .menu-btn {
+    display: flex;
+  }
+}
+
+@media (max-width: 400px) {
+  .header-inner {
+    gap: 6px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand-mark {
+    width: 29px;
+    height: 29px;
+  }
+  .brand-title {
+    font-size: 1rem;
+  }
+  .brand-sub {
+    font-size: 0.53rem;
+    letter-spacing: 0.035em;
+  }
+  html[lang="zh-CN"] .brand-sub {
+    font-size: 0.48rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .sound-btn {
+    padding: 6px 8px;
+  }
+  .lang-btn {
+    min-width: 30px;
+    padding: 4px 6px;
+    font-size: 0.62rem;
+  }
+  .menu-btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 345px) {
+  .brand-mark {
+    display: none;
+  }
+  .brand-title {
+    font-size: 0.94rem;
+  }
+  .lang-btn {
+    min-width: 28px;
+    padding-inline: 5px;
+  }
+}

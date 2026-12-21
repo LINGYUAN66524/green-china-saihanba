@@ -8,17 +8,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to exhibit content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to exhibit content</a>
 
   <!-- Persistent Editorial Navigation Rail -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Green China Gallery Home">
+      <a class="brand" href="#top" aria-label="Green China Gallery Home" data-i18n-aria-label="brandAria">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
             <path d="M12 22V8" />
@@ -27,27 +27,31 @@
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-title">Green China Gallery</span>
-          <span class="brand-sub">EXHIBIT NO. 01 · 42°23′N 117°18′E</span>
+          <span class="brand-title" data-i18n="brandTitle">Green China Gallery</span>
+          <span class="brand-sub" data-i18n="brandSub">EXHIBIT NO. 01 · 42°23′N 117°18′E</span>
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Exhibit sections">
-        <a href="#transformation">1962 / Today</a>
-        <a href="#challenge">01 Challenge</a>
-        <a href="#approach">02 Approach</a>
-        <a href="#impacts">03 Impacts</a>
-        <a href="#global">04 Global</a>
+      <nav class="main-nav" aria-label="Exhibit sections" data-i18n-aria-label="navAria">
+        <a href="#transformation" data-i18n="navCompare">1962 / Today</a>
+        <a href="#challenge" data-i18n="navChallenge">01 Challenge</a>
+        <a href="#approach" data-i18n="navApproach">02 Approach</a>
+        <a href="#impacts" data-i18n="navImpacts">03 Impacts</a>
+        <a href="#global" data-i18n="navGlobal">04 Global</a>
       </nav>
 
       <div class="header-actions">
-        <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle ambient forest wind audio">
+        <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle ambient forest wind audio" data-i18n-aria-label="soundAria">
           <span class="sound-bars" aria-hidden="true">
             <i></i><i></i><i></i>
           </span>
-          <span class="sound-label">Forest Audio</span>
+          <span class="sound-label" data-i18n="soundLabel">Forest Audio</span>
         </button>
-        <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+        <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-aria-label="languageAria">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" aria-label="English" lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" aria-label="简体中文" lang="zh-CN">中文</button>
+        </div>
+        <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu" data-i18n-aria-label="menuAria">
           <span></span><span></span>
         </button>
       </div>
@@ -57,13 +61,13 @@
       <div class="progress-fill" id="progress-fill"></div>
     </div>
 
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile exhibit sections" hidden>
-      <a href="#transformation">1962 / Today Comparison</a>
-      <a href="#challenge">01 · The Challenge</a>
-      <a href="#approach">02 · China's Approach</a>
-      <a href="#impacts">03 · Key Impacts</a>
-      <a href="#global">04 · Global Relevance</a>
-      <a href="#sources">Verified Sources</a>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile exhibit sections" data-i18n-aria-label="mobileNavAria" hidden>
+      <a href="#transformation" data-i18n="mobileCompare">1962 / Today Comparison</a>
+      <a href="#challenge" data-i18n="mobileChallenge">01 · The Challenge</a>
+      <a href="#approach" data-i18n="mobileApproach">02 · China's Approach</a>
+      <a href="#impacts" data-i18n="mobileImpacts">03 · Key Impacts</a>
+      <a href="#global" data-i18n="mobileGlobal">04 · Global Relevance</a>
+      <a href="#sources" data-i18n="mobileSources">Verified Sources</a>
     </nav>
   </header>
 
@@ -87,50 +91,50 @@
 
       <div class="container hero-content">
         <div class="hero-eyebrow">
-          <span class="mono-tag">ECOLOGICAL RESTORATION</span>
+          <span class="mono-tag" data-i18n="heroEyebrow">ECOLOGICAL RESTORATION</span>
           <span class="eyebrow-sep" aria-hidden="true">/</span>
           <span class="cn-badge" lang="zh">塞罕坝 · 1962–2026</span>
         </div>
 
-        <h1 class="hero-title" id="hero-title">
+        <h1 class="hero-title" id="hero-title" data-i18n-html="heroTitle">
           From <em>Yellow Sand</em><br />
           to Living Sea
         </h1>
 
-        <p class="hero-lead">
+        <p class="hero-lead" data-i18n="heroLead">
           On a frigid highland plateau north of Beijing, three generations of foresters spent six decades reversing severe desertification—turning a barren wasteland into the world’s largest man-made forest.
         </p>
 
         <div class="hero-cta-row">
           <a href="#transformation" class="btn btn-primary">
-            Explore the Transformation
+            <span data-i18n="heroExplore">Explore the Transformation</span>
             <span aria-hidden="true">↓</span>
           </a>
-          <a href="#impacts" class="btn btn-ghost">Jump to Verified Data</a>
+          <a href="#impacts" class="btn btn-ghost" data-i18n="heroData">Jump to Verified Data</a>
         </div>
 
         <dl class="hero-meta-strip">
           <div>
-            <dt>Forest Coverage</dt>
+            <dt data-i18n="metaCoverage">Forest Coverage</dt>
             <dd><span class="meta-num">11.4%</span> → <span class="meta-num highlight">82%</span></dd>
           </div>
           <div>
-            <dt>Total Plantation</dt>
-            <dd><span class="meta-num">1.15M</span> <em>mu</em> (~76,700+ ha)</dd>
+            <dt data-i18n="metaPlantation">Total Plantation</dt>
+            <dd data-i18n-html="metaPlantationValue"><span class="meta-num">1.15M</span> <em>mu</em> (~76,700+ ha)</dd>
           </div>
           <div>
-            <dt>UN Recognition</dt>
-            <dd>Champions of the Earth <span class="meta-num">2017</span></dd>
+            <dt data-i18n="metaUn">UN Recognition</dt>
+            <dd data-i18n-html="metaUnValue">Champions of the Earth <span class="meta-num">2017</span></dd>
           </div>
           <div>
-            <dt>Location</dt>
-            <dd>Hebei Province, Northern China</dd>
+            <dt data-i18n="metaLocation">Location</dt>
+            <dd data-i18n="metaLocationValue">Hebei Province, Northern China</dd>
           </div>
         </dl>
       </div>
 
       <div class="scroll-cue" aria-hidden="true">
-        <span>SCROLL TO ENTER EXHIBIT</span>
+        <span data-i18n="scrollCue">SCROLL TO ENTER EXHIBIT</span>
         <div class="scroll-line"></div>
       </div>
     </section>
@@ -140,10 +144,10 @@
       <div class="container">
         <div class="section-header-row">
           <div>
-            <p class="mono-kicker">INTERACTIVE PLATE · 00</p>
-            <h2 class="section-title" id="compare-heading">Six decades across <em>one ridge</em></h2>
+            <p class="mono-kicker" data-i18n="compareKicker">INTERACTIVE PLATE · 00</p>
+            <h2 class="section-title" id="compare-heading" data-i18n-html="compareTitle">Six decades across <em>one ridge</em></h2>
           </div>
-          <p class="section-intro">
+          <p class="section-intro" data-i18n="compareIntro">
             Drag the brass divider—or use your keyboard arrow keys—to compare the barren sandy plateau of 1962 with the thriving evergreen canopy that stands in Saihanba today.
           </p>
         </div>
@@ -151,16 +155,16 @@
         <div class="compare-frame">
           <div class="compare-stage" id="compare-stage">
             <!-- After (Bottom Layer) -->
-            <img src="./assets/after-today.jpg" alt="Illustration of Saihanba plateau today covered in lush emerald pine and larch forests" class="compare-img compare-after" draggable="false" />
-            <span class="plate-label plate-right">
+            <img src="./assets/after-today.jpg" alt="Illustration of Saihanba plateau today covered in lush emerald pine and larch forests" class="compare-img compare-after" draggable="false" data-i18n-alt="altAfter" />
+            <span class="plate-label plate-right" data-i18n-html="plateToday">
               <strong>TODAY</strong> · ~82% Forest Cover
             </span>
 
             <!-- Before (Clipped Top Layer) -->
             <div class="compare-before-wrap" id="compare-before-wrap" style="width: 50%;">
-              <img src="./assets/before-1962.jpg" alt="Illustration of Saihanba plateau in 1962 as a barren yellow-ochre sandy wasteland" class="compare-img compare-before" id="compare-before-img" draggable="false" />
+              <img src="./assets/before-1962.jpg" alt="Illustration of Saihanba plateau in 1962 as a barren yellow-ochre sandy wasteland" class="compare-img compare-before" id="compare-before-img" draggable="false" data-i18n-alt="altBefore" />
             </div>
-            <span class="plate-label plate-left">
+            <span class="plate-label plate-left" data-i18n-html="plate1962">
               <strong>1962</strong> · 11.4% Forest Cover
             </span>
 
@@ -175,18 +179,18 @@
             </div>
 
             <!-- Accessible Range Control -->
-            <label class="sr-only" for="compare-range">Compare 1962 barren plateau and modern forest canopy</label>
-            <input type="range" id="compare-range" class="compare-range" min="0" max="100" value="50" aria-label="Before and after comparison slider" />
+            <label class="sr-only" for="compare-range" data-i18n="compareRangeLabel">Compare 1962 barren plateau and modern forest canopy</label>
+            <input type="range" id="compare-range" class="compare-range" min="0" max="100" value="50" aria-label="Before and after comparison slider" data-i18n-aria-label="compareRangeAria" />
           </div>
 
           <div class="compare-footer">
-            <p class="compare-caption">
+            <p class="compare-caption" data-i18n-html="compareCaption">
               <em>Visual reconstruction</em> illustrating the shift from Hunshandake-edge sandland to dense larch and Scots pine forest. Official cover rose from 11.4% (1962) to 82% (current).
             </p>
-            <div class="compare-presets" role="group" aria-label="Comparison view presets">
-              <button type="button" class="preset-btn" data-split="92">1962 View</button>
-              <button type="button" class="preset-btn active" data-split="50">50 / 50 Split</button>
-              <button type="button" class="preset-btn" data-split="8">Today View</button>
+            <div class="compare-presets" role="group" aria-label="Comparison view presets" data-i18n-aria-label="comparePresetsAria">
+              <button type="button" class="preset-btn" data-split="92" data-i18n="preset1962">1962 View</button>
+              <button type="button" class="preset-btn active" data-split="50" data-i18n="preset50">50 / 50 Split</button>
+              <button type="button" class="preset-btn" data-split="8" data-i18n="presetToday">Today View</button>
             </div>
           </div>
         </div>
@@ -199,27 +203,27 @@
         <div class="asymmetric-grid">
           <div class="challenge-narrative">
             <div class="ghost-num" aria-hidden="true">01</div>
-            <p class="mono-kicker">THE CHALLENGE</p>
-            <h2 class="section-title" id="challenge-heading">A royal forest turned <em>dust corridor</em></h2>
-            <p class="body-lg">
+            <p class="mono-kicker" data-i18n="challengeKicker">THE CHALLENGE</p>
+            <h2 class="section-title" id="challenge-heading" data-i18n-html="challengeTitle">A royal forest turned <em>dust corridor</em></h2>
+            <p class="body-lg" data-i18n="challengeLead">
               Once a lush Qing-dynasty imperial hunting ground known as “beautiful high ridge” in mixed Mongolian and Mandarin, Saihanba suffered nearly a century of unchecked logging, land clearing, and wildfires starting in the late 1800s.
             </p>
-            <p class="body-text">
+            <p class="body-text" data-i18n-html="challengeBody">
               By 1962, forest coverage had collapsed to just <strong>11.4%</strong>. Sitting directly between the Inner Mongolian Hunshandake Sandland and northern China’s dense population centers, the stripped plateau became a high-speed wind tunnel carrying choking sandstorms south toward <strong>Beijing and Tianjin</strong>.
             </p>
 
             <ul class="challenge-facts">
               <li>
-                <span class="fact-code">CLIMATE</span>
-                <span>Winter temperatures drop below <strong>−40°C</strong>, with fierce plateau winds and short growing seasons.</span>
+                <span class="fact-code" data-i18n="factClimate">CLIMATE</span>
+                <span data-i18n-html="factClimateText">Winter temperatures drop below <strong>−40°C</strong>, with fierce plateau winds and short growing seasons.</span>
               </li>
               <li>
-                <span class="fact-code">ELEVATION</span>
-                <span>High-altitude terrain (~1,010–1,940 m) with thin sandy soil vulnerable to severe erosion.</span>
+                <span class="fact-code" data-i18n="factElevation">ELEVATION</span>
+                <span data-i18n-html="factElevationText">High-altitude terrain (~1,010–1,940 m) with thin sandy soil vulnerable to severe erosion.</span>
               </li>
               <li>
-                <span class="fact-code">STAKES</span>
-                <span>Without intervention, the advancing desert threatened water security and air quality for millions.</span>
+                <span class="fact-code" data-i18n="factStakes">STAKES</span>
+                <span data-i18n-html="factStakesText">Without intervention, the advancing desert threatened water security and air quality for millions.</span>
               </li>
             </ul>
           </div>
@@ -228,18 +232,18 @@
           <div class="diagram-card">
             <div class="diagram-header">
               <div>
-                <p class="mono-kicker">SCHEMATIC · CROSS-SECTION</p>
-                <h3 class="card-title">How the living barrier works</h3>
+                <p class="mono-kicker" data-i18n="diagramKicker">SCHEMATIC · CROSS-SECTION</p>
+                <h3 class="card-title" data-i18n="diagramTitle">How the living barrier works</h3>
               </div>
-              <div class="toggle-pills" role="group" aria-label="Wind simulation mode">
-                <button type="button" class="pill-btn active" id="wind-before-btn" aria-pressed="true">1962 Bare</button>
-                <button type="button" class="pill-btn" id="wind-after-btn" aria-pressed="false">Today Shielded</button>
+              <div class="toggle-pills" role="group" aria-label="Wind simulation mode" data-i18n-aria-label="windModeAria">
+                <button type="button" class="pill-btn active" id="wind-before-btn" aria-pressed="true" data-i18n="windBefore">1962 Bare</button>
+                <button type="button" class="pill-btn" id="wind-after-btn" aria-pressed="false" data-i18n="windAfter">Today Shielded</button>
               </div>
             </div>
 
             <div class="wind-svg-wrap" id="wind-scene" data-mode="before">
               <svg viewBox="0 0 600 340" class="wind-svg" role="img" aria-labelledby="wind-svg-title">
-                <title id="wind-svg-title">Cross-section diagram showing sandstorm winds crossing Saihanba toward Beijing</title>
+                <title id="wind-svg-title" data-i18n="windSvgTitle">Cross-section diagram showing sandstorm winds crossing Saihanba toward Beijing</title>
                 <defs>
                   <linearGradient id="skyBefore" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#D9C7AB" />
@@ -305,14 +309,14 @@
 
                 <!-- Labels -->
                 <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#18271F">
-                  <text x="20" y="298" font-weight="500">HUNSHANDAKE</text>
-                  <text x="20" y="312" opacity="0.72">SANDLAND</text>
+                  <text x="20" y="298" font-weight="500" data-i18n="windLabelSand1">HUNSHANDAKE</text>
+                  <text x="20" y="312" opacity="0.72" data-i18n="windLabelSand2">SANDLAND</text>
 
-                  <text x="278" y="298" text-anchor="middle" font-weight="500">SAIHANBA</text>
-                  <text x="278" y="312" text-anchor="middle" opacity="0.72">~1,400M ELEVATION</text>
+                  <text x="278" y="298" text-anchor="middle" font-weight="500" data-i18n="windLabelPlateau1">SAIHANBA</text>
+                  <text x="278" y="312" text-anchor="middle" opacity="0.72" data-i18n="windLabelPlateau2">~1,400M ELEVATION</text>
 
-                  <text x="538" y="298" text-anchor="middle" font-weight="500">BEIJING</text>
-                  <text x="538" y="312" text-anchor="middle" opacity="0.72">&amp; TIANJIN</text>
+                  <text x="538" y="298" text-anchor="middle" font-weight="500" data-i18n="windLabelCity1">BEIJING</text>
+                  <text x="538" y="312" text-anchor="middle" opacity="0.72" data-i18n="windLabelCity2">&amp; TIANJIN</text>
                 </g>
               </svg>
             </div>
@@ -330,10 +334,10 @@
       <div class="container">
         <div class="section-header-row on-dark">
           <div>
-            <p class="mono-kicker accent-gold">02 · CHINA'S APPROACH</p>
-            <h2 class="section-title" id="approach-heading">Persistence, then <em>science</em></h2>
+            <p class="mono-kicker accent-gold" data-i18n="approachKicker">02 · CHINA'S APPROACH</p>
+            <h2 class="section-title" id="approach-heading" data-i18n-html="approachTitle">Persistence, then <em>science</em></h2>
           </div>
-          <p class="section-intro">
+          <p class="section-intro" data-i18n="approachIntro">
             Saihanba was never an instant success. After nearly losing everything in the first two winters, foresters combined local grit with cold-hardy botany and mechanized planting.
           </p>
         </div>
@@ -341,26 +345,26 @@
         <div class="approach-layout">
           <div class="timeline-col">
             <!-- Era Selector Tabs -->
-            <div class="timeline-tabs" role="tablist" aria-label="Saihanba historical milestones">
+            <div class="timeline-tabs" role="tablist" aria-label="Saihanba historical milestones" data-i18n-aria-label="timelineAria">
               <button class="tl-tab active" role="tab" aria-selected="true" aria-controls="tl-panel" data-era="1962" id="tab-1962">
-                <span class="tl-year">1962</span>
-                <span class="tl-label">369 Pioneers</span>
+                <span class="tl-year" data-i18n="year1962">1962</span>
+                <span class="tl-label" data-i18n="tab1962Label">369 Pioneers</span>
               </button>
               <button class="tl-tab" role="tab" aria-selected="false" aria-controls="tl-panel" data-era="1964" id="tab-1964">
-                <span class="tl-year">1964</span>
-                <span class="tl-label">Breakthrough</span>
+                <span class="tl-year" data-i18n="year1964">1964</span>
+                <span class="tl-label" data-i18n="tab1964Label">Breakthrough</span>
               </button>
               <button class="tl-tab" role="tab" aria-selected="false" aria-controls="tl-panel" data-era="1970s" id="tab-1970s">
-                <span class="tl-year">1970s–90s</span>
-                <span class="tl-label">Scaling the Sea</span>
+                <span class="tl-year" data-i18n="year1970s">1970s–90s</span>
+                <span class="tl-label" data-i18n="tab1970sLabel">Scaling the Sea</span>
               </button>
               <button class="tl-tab" role="tab" aria-selected="false" aria-controls="tl-panel" data-era="2017" id="tab-2017">
-                <span class="tl-year">2017</span>
-                <span class="tl-label">UN Recognition</span>
+                <span class="tl-year" data-i18n="year2017">2017</span>
+                <span class="tl-label" data-i18n="tab2017Label">UN Recognition</span>
               </button>
               <button class="tl-tab" role="tab" aria-selected="false" aria-controls="tl-panel" data-era="today" id="tab-today">
-                <span class="tl-year">2020s+</span>
-                <span class="tl-label">Second Creation</span>
+                <span class="tl-year" data-i18n="yeartoday">2020s+</span>
+                <span class="tl-label" data-i18n="tabtodayLabel">Second Creation</span>
               </button>
             </div>
 
@@ -392,11 +396,11 @@
 
           <figure class="watchtower-figure">
             <div class="watchtower-frame">
-              <img src="./assets/watchtower.jpg" alt="Weathered fire watchtower standing above a misty sea of pine forests in Saihanba" class="watchtower-img" />
+              <img src="./assets/watchtower.jpg" alt="Weathered fire watchtower standing above a misty sea of pine forests in Saihanba" class="watchtower-img" data-i18n-alt="watchAlt" />
             </div>
             <figcaption>
-              <span class="mono-tag">PLATE 02</span>
-              <span>Fire watchtowers keep round-the-clock vigilance over 93,000+ hectares of restored forest—protecting six decades of growth from a single spark.</span>
+              <span class="mono-tag" data-i18n="watchPlate">PLATE 02</span>
+              <span data-i18n="watchCaption">Fire watchtowers keep round-the-clock vigilance over 93,000+ hectares of restored forest—protecting six decades of growth from a single spark.</span>
             </figcaption>
           </figure>
         </div>
@@ -408,13 +412,13 @@
       <div class="container">
         <div class="section-header-row">
           <div>
-            <p class="mono-kicker">03 · KEY IMPACTS &amp; DATA</p>
-            <h2 class="section-title" id="impacts-heading">Measured in <em>water, air, and time</em></h2>
+            <p class="mono-kicker" data-i18n="impactsKicker">03 · KEY IMPACTS &amp; DATA</p>
+            <h2 class="section-title" id="impacts-heading" data-i18n-html="impactsTitle">Measured in <em>water, air, and time</em></h2>
           </div>
 
-          <div class="equiv-switch" role="group" aria-label="Choose metric display mode">
-            <button type="button" class="pill-btn active" id="mode-raw" aria-pressed="true">Verified Metrics</button>
-            <button type="button" class="pill-btn" id="mode-equiv" aria-pressed="false">Everyday Equivalents</button>
+          <div class="equiv-switch" role="group" aria-label="Choose metric display mode" data-i18n-aria-label="metricModeAria">
+            <button type="button" class="pill-btn active" id="mode-raw" aria-pressed="true" data-i18n="modeRaw">Verified Metrics</button>
+            <button type="button" class="pill-btn" id="mode-equiv" aria-pressed="false" data-i18n="modeEquiv">Everyday Equivalents</button>
           </div>
         </div>
 
@@ -422,12 +426,12 @@
           <!-- Forest Coverage Growth Visual Card -->
           <div class="coverage-card">
             <div class="coverage-top">
-              <span class="mono-kicker">CANOPY RECOVERY · 1962 → PRESENT</span>
-              <span class="coverage-delta">+70.6 pts</span>
+              <span class="mono-kicker" data-i18n="coverageKicker">CANOPY RECOVERY · 1962 → PRESENT</span>
+              <span class="coverage-delta" data-i18n="coverageDelta">+70.6 pts</span>
             </div>
 
             <div class="ring-chart-wrap">
-              <svg viewBox="0 0 220 220" class="ring-chart" aria-label="Forest coverage grew from 11.4 percent in 1962 to 82 percent today">
+              <svg viewBox="0 0 220 220" class="ring-chart" aria-label="Forest coverage grew from 11.4 percent in 1962 to 82 percent today" data-i18n-aria-label="coverageRingAria">
                 <!-- Background Ring -->
                 <circle cx="110" cy="110" r="88" fill="none" stroke="rgba(24,39,31,0.1)" stroke-width="14" />
                 <!-- 1962 Inner Reference Arc -->
@@ -440,20 +444,20 @@
               </svg>
               <div class="ring-center">
                 <span class="ring-big" data-count="82" data-suffix="%">82%</span>
-                <span class="ring-sub">vs. 11.4% in 1962</span>
+                <span class="ring-sub" data-i18n="ringSub">vs. 11.4% in 1962</span>
               </div>
             </div>
 
             <div class="ring-legend">
-              <span><i class="dot dot-ochre"></i> 1962 Baseline (11.4%)</span>
-              <span><i class="dot dot-moss"></i> Present Day (~82%)</span>
+              <span><i class="dot dot-ochre"></i> <span data-i18n="legend1962">1962 Baseline (11.4%)</span></span>
+              <span><i class="dot dot-moss"></i> <span data-i18n="legendToday">Present Day (~82%)</span></span>
             </div>
           </div>
 
           <!-- 4 Metric Ledger Tiles -->
           <div class="ledger-tiles">
             <article class="ledger-tile">
-              <p class="mono-kicker">CARBON SEQUESTRATION</p>
+              <p class="mono-kicker" data-i18n="tileCo2Kicker">CARBON SEQUESTRATION</p>
               <p class="tile-value" id="val-co2">860,300 <span>t / yr</span></p>
               <p class="tile-desc" id="desc-co2">
                 Metric tons of CO₂ absorbed annually—with cumulative verified carbon sequestration surpassing <strong>2.43 million metric tons</strong>.
@@ -461,7 +465,7 @@
             </article>
 
             <article class="ledger-tile">
-              <p class="mono-kicker">OXYGEN RELEASE</p>
+              <p class="mono-kicker" data-i18n="tileO2Kicker">OXYGEN RELEASE</p>
               <p class="tile-value" id="val-o2">598,400 <span>t / yr</span></p>
               <p class="tile-desc" id="desc-o2">
                 Metric tons of fresh oxygen released every year into northern China’s atmosphere, earning its nickname as a “green lung.”
@@ -469,7 +473,7 @@
             </article>
 
             <article class="ledger-tile">
-              <p class="mono-kicker">WATER CONSERVATION</p>
+              <p class="mono-kicker" data-i18n="tileWaterKicker">WATER CONSERVATION</p>
               <p class="tile-value" id="val-water">137M <span>m³ / yr</span></p>
               <p class="tile-desc" id="desc-water">
                 Clean water purified and conserved each year by the forest’s sponge-like root system for the Beijing–Tianjin watershed.
@@ -477,7 +481,7 @@
             </article>
 
             <article class="ledger-tile">
-              <p class="mono-kicker">LIVING SCALE</p>
+              <p class="mono-kicker" data-i18n="tileTreesKicker">LIVING SCALE</p>
               <p class="tile-value" id="val-trees">~500M <span>trees</span></p>
               <p class="tile-desc" id="desc-trees">
                 Planted and tended across <strong>1.15 million+ <em>mu</em></strong> (~76,700+ ha of forest inside a 93,000+ ha park landscape).
@@ -497,10 +501,10 @@
       <div class="container">
         <div class="section-header-row on-dark">
           <div>
-            <p class="mono-kicker accent-gold">04 · GLOBAL RELEVANCE</p>
-            <h2 class="section-title" id="global-heading">A blueprint for a <em>warming world</em></h2>
+            <p class="mono-kicker accent-gold" data-i18n="globalKicker">04 · GLOBAL RELEVANCE</p>
+            <h2 class="section-title" id="global-heading" data-i18n-html="globalTitle">A blueprint for a <em>warming world</em></h2>
           </div>
-          <p class="section-intro">
+          <p class="section-intro" data-i18n-html="globalIntro">
             When the UN Environment Programme honored Saihanba’s afforestation community with the 2017 <strong>Champions of the Earth</strong> award, it held the plateau up as proof that severe degradation can be reversed.
           </p>
         </div>
@@ -509,10 +513,10 @@
         <div class="un-banner">
           <div class="un-badge">
             <span class="mono-tag gold">UNEP · 2017</span>
-            <strong>Champions of the Earth</strong>
-            <span>Category: Inspiration and Action</span>
+            <strong data-i18n="unBadgeTitle">Champions of the Earth</strong>
+            <span data-i18n="unCategory">Category: Inspiration and Action</span>
           </div>
-          <p class="un-quote">
+          <p class="un-quote" data-i18n="unQuote">
             “Saihanba is part of a new Great Wall of vegetation—proving that degraded landscapes can be brought back to life through sustained human commitment and science.”
           </p>
         </div>
@@ -522,11 +526,11 @@
           <details class="blueprint-card" open>
             <summary>
               <span class="bp-num">A</span>
-              <span class="bp-title">UN Decade on Ecosystem Restoration</span>
+              <span class="bp-title" data-i18n="bpATitle">UN Decade on Ecosystem Restoration</span>
               <span class="bp-plus" aria-hidden="true">+</span>
             </summary>
             <div class="bp-body">
-              <p>
+              <p data-i18n="bpABody">
                 Running from 2021 to 2030, the UN calls for halting and reversing ecosystem degradation worldwide. Saihanba serves as a multi-decade proof of concept: restoring arid land is realistic when funding, policy, and local labor stay aligned across generations.
               </p>
             </div>
@@ -535,11 +539,11 @@
           <details class="blueprint-card">
             <summary>
               <span class="bp-num">B</span>
-              <span class="bp-title">Parallel to Africa’s Great Green Wall</span>
+              <span class="bp-title" data-i18n="bpBTitle">Parallel to Africa’s Great Green Wall</span>
               <span class="bp-plus" aria-hidden="true">+</span>
             </summary>
             <div class="bp-body">
-              <p>
+              <p data-i18n="bpBBody">
                 Across the Sahel, the African-led Great Green Wall works to halt desertification over 8,000 km. Both initiatives show that the goal is not merely planting single rows of trees, but rebuilding living, resilient mosaic ecosystems that protect soil and livelihoods.
               </p>
             </div>
@@ -548,11 +552,11 @@
           <details class="blueprint-card">
             <summary>
               <span class="bp-num">C</span>
-              <span class="bp-title">Ecological &amp; Economic Synergy</span>
+              <span class="bp-title" data-i18n="bpCTitle">Ecological &amp; Economic Synergy</span>
               <span class="bp-plus" aria-hidden="true">+</span>
             </summary>
             <div class="bp-body">
-              <p>
+              <p data-i18n="bpCBody">
                 By turning “lucid waters and lush mountains” into sustainable forestry, eco-tourism, and green jobs, Saihanba shows international policymakers that conservation does not have to stall rural development—it can anchor it.
               </p>
             </div>
@@ -561,13 +565,13 @@
 
         <!-- Verified Sources Ledger -->
         <div class="sources-box" id="sources">
-          <h3 class="sources-title">Verified Information &amp; Sources</h3>
-          <p class="sources-sub">In accordance with exhibit guidelines, all dates and ecological figures have been cross-checked against public records:</p>
+          <h3 class="sources-title" data-i18n="sourcesTitle">Verified Information &amp; Sources</h3>
+          <p class="sources-sub" data-i18n="sourcesSub">In accordance with exhibit guidelines, all dates and ecological figures have been cross-checked against public records:</p>
           <ul class="sources-list">
-            <li><span class="src-tag">UNEP</span> 2017 Champions of the Earth Award — Saihanba Afforestation Community (*Inspiration and Action*).</li>
-            <li><span class="src-tag">SCIO</span> State Council Information Office — 1962 founding, 369 pioneers, &lt;8% initial survival, 1964 larch breakthrough, 137M m³ water conservation.</li>
-            <li><span class="src-tag">CHINA DAILY</span> 1.15M+ <em>mu</em> area, ~82% forest coverage, ~500M trees, 860,300 t CO₂ absorbed &amp; 598,400 t O₂ released annually, 2.43M+ t cumulative verified carbon.</li>
-            <li><span class="src-tag">MDPI / LiDAR</span> Multi-year remote-sensing studies monitoring forest density growth (~628+ trees/ha average) and multi-species diversification.</li>
+            <li><span class="src-tag">UNEP</span><span data-i18n-html="sourceUnep">2017 Champions of the Earth Award — Saihanba Afforestation Community (<em>Inspiration and Action</em>).</span></li>
+            <li><span class="src-tag">SCIO</span><span data-i18n-html="sourceScio">State Council Information Office — 1962 founding, 369 pioneers, &lt;8% initial survival, 1964 larch breakthrough, 137M m³ water conservation.</span></li>
+            <li><span class="src-tag">CHINA DAILY</span><span data-i18n-html="sourceChinaDaily">1.15M+ <em>mu</em> area, ~82% forest coverage, ~500M trees, 860,300 t CO₂ absorbed &amp; 598,400 t O₂ released annually, 2.43M+ t cumulative verified carbon.</span></li>
+            <li><span class="src-tag">MDPI / LiDAR</span><span data-i18n-html="sourceMdpi">Multi-year remote-sensing studies monitoring forest density growth (~628+ trees/ha average) and multi-species diversification.</span></li>
           </ul>
         </div>
       </div>
@@ -577,16 +581,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <p class="footer-brand">Green China Gallery</p>
-        <p class="footer-note">Case Study: <strong>Saihanba (塞罕坝)</strong> · Chinese Solutions to Global Environmental Challenges</p>
+        <p class="footer-brand" data-i18n="footerBrand">Green China Gallery</p>
+        <p class="footer-note" data-i18n-html="footerNote">Case Study: <strong>Saihanba (塞罕坝)</strong> · Chinese Solutions to Global Environmental Challenges</p>
       </div>
       <div class="footer-right">
-        <span class="mono-tag">DIGITAL EXHIBIT · 2026</span>
-        <a href="#top" class="back-top">Back to top ↑</a>
+        <span class="mono-tag" data-i18n="footerBadge">DIGITAL EXHIBIT · 2026</span>
+        <a href="#top" class="back-top" data-i18n="footerBackTop">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
+  <script src="./i18n.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

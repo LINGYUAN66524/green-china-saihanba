@@ -1,6 +1,73 @@
 (() => {
   'use strict';
 
+  /* ---------- 0. Bilingual State (English is the primary language) ---------- */
+  const I18N = window.ExhibitI18N;
+  const SUPPORTED_LANGS = ['en', 'zh'];
+  const STORAGE_KEY = 'saihanba-exhibit-language';
+
+  let currentLang = 'en';
+  let currentWindMode = 'before';
+  let currentEraKey = '1962';
+  let currentMetricMode = 'raw';
+  let eraTransition = null;
+
+  try {
+    const savedLang = window.localStorage.getItem(STORAGE_KEY);
+    if (savedLang && SUPPORTED_LANGS.includes(savedLang)) currentLang = savedLang;
+  } catch (err) {
+    /* Storage can be unavailable in private browsing; English remains the default. */
+  }
+
+  function languagePack(lang = currentLang) {
+    return (I18N && I18N[lang]) || (I18N && I18N.en);
+  }
+
+  function setText(selector, value) {
+    const el = document.querySelector(selector);
+    if (el && value !== undefined && value !== null) el.textContent = value;
+  }
+
+  function setHtml(selector, value) {
+    const el = document.querySelector(selector);
+    if (el && value !== undefined && value !== null) el.innerHTML = value;
+  }
+
+  function translateStaticContent() {
+    const pack = languagePack();
+    if (!pack) return;
+
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = pack.meta.title;
+
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute('content', pack.meta.description);
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      const value = pack.ui[key] ?? I18N.en.ui[key];
+      if (typeof value === 'string') el.textContent = value;
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const key = el.dataset.i18nHtml;
+      const value = pack.ui[key] ?? I18N.en.ui[key];
+      if (typeof value === 'string') el.innerHTML = value;
+    });
+
+    document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+      const key = el.dataset.i18nAriaLabel;
+      const value = pack.ui[key] ?? I18N.en.ui[key];
+      if (typeof value === 'string') el.setAttribute('aria-label', value);
+    });
+
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+      const key = el.dataset.i18nAlt;
+      const value = pack.ui[key] ?? I18N.en.ui[key];
+      if (typeof value === 'string') el.setAttribute('alt', value);
+    });
+  }
+
   /* ---------- 1. Header Scroll State, Progress Bar & Parallax ---------- */
   const header = document.getElementById('site-header');
   const progressFill = document.getElementById('progress-fill');
@@ -85,21 +152,30 @@
   const windAfterBtn = document.getElementById('wind-after-btn');
   const windNote = document.getElementById('wind-note');
 
-  function setWindMode(mode) {
+  function renderWindMode() {
     if (!windScene) return;
-    windScene.dataset.mode = mode;
+    windScene.dataset.mode = currentWindMode;
 
-    const isBefore = mode === 'before';
-    windBeforeBtn.classList.toggle('active', isBefore);
-    windBeforeBtn.setAttribute('aria-pressed', String(isBefore));
-    windAfterBtn.classList.toggle('active', !isBefore);
-    windAfterBtn.setAttribute('aria-pressed', String(!isBefore));
-
-    if (windNote) {
-      windNote.innerHTML = isBefore
-        ? '<strong>1962 Baseline:</strong> With only 11.4% cover, prevailing northwesterly winds swept loose sand unimpeded toward the Beijing–Tianjin corridor.'
-        : '<strong>Today Shielded:</strong> The dense 82%-coverage forest canopy acts as a giant aerodynamic brake—lifting dust streams upward, anchoring soil, and filtering air.';
+    const isBefore = currentWindMode === 'before';
+    if (windBeforeBtn) {
+      windBeforeBtn.classList.toggle('active', isBefore);
+      windBeforeBtn.setAttribute('aria-pressed', String(isBefore));
     }
+    if (windAfterBtn) {
+      windAfterBtn.classList.toggle('active', !isBefore);
+      windAfterBtn.setAttribute('aria-pressed', String(!isBefore));
+    }
+
+    const pack = languagePack();
+    if (windNote && pack && pack.wind) {
+      windNote.innerHTML = isBefore ? pack.wind.before : pack.wind.after;
+    }
+  }
+
+  function setWindMode(mode) {
+    if (mode !== 'before' && mode !== 'after') return;
+    currentWindMode = mode;
+    renderWindMode();
   }
 
   if (windBeforeBtn && windAfterBtn) {
@@ -108,147 +184,87 @@
   }
 
   /* ---------- 5. Interactive Expedition Timeline ---------- */
-  const ERA_DATA = {
-    '1962': {
-      badge: 'ARCHIVE LOG · 01 / 05',
-      sub: 'INITIAL EXPEDITION · 18 PROVINCES',
-      title: '369 young foresters arrive on a frozen plateau',
-      body: 'In 1962, the Chinese government established the Saihanba Mechanized Forest Farm, sending 369 pioneers—mostly graduates in their early twenties—into brutal sub-zero winds. Early optimism met harsh reality: in the first two years, fewer than 8% of newly planted seedlings survived drought, frost, and poor soil.',
-      s1Label: 'Survival Rate',
-      s1Val: '< 8%',
-      s2Label: 'First Crew',
-      s2Val: '369 Pioneers',
-      note: 'Field Lesson: Blindly copying lowland planting methods failed on the 1,400 m plateau.'
-    },
-    '1964': {
-      badge: 'ARCHIVE LOG · 02 / 05',
-      sub: 'MAJIALIANG TEST SITE · SPRING BREAKTHROUGH',
-      title: 'Cold-hardy larch seedlings turn failure into science',
-      body: 'Instead of abandoning the plateau, foresters redesigned imported planting machines for rocky slopes and mastered local cultivation of cold-tolerant larch seedlings. At test sites like Majialiang in spring 1964, survival rates leaped above 90%—unlocking large-scale afforestation.',
-      s1Label: 'Breakthrough Survival',
-      s1Val: '> 90%',
-      s2Label: 'Key Innovation',
-      s2Val: 'Modified Planters',
-      note: 'Field Lesson: Engineering meets botany—every tool and sapling had to be adapted to the land.'
-    },
-    '1970s': {
-      badge: 'ARCHIVE LOG · 03 / 05',
-      sub: 'THREE GENERATIONS · CONTINUOUS STEWARDSHIP',
-      title: 'From lonely rows to a self-sustaining canopy',
-      body: 'Over the following decades, second- and third-generation foresters joined the work. Watchtowers monitored the horizon around the clock for fire risks, while thinning, pest control, and water retention practices helped young plantations mature into a complex forest ecosystem.',
-      s1Label: 'Park Landscape',
-      s1Val: '93,000+ ha',
-      s2Label: 'Generations',
-      s2Val: '3 Continuous',
-      note: 'Field Lesson: Planting trees takes a season; guarding a forest takes a lifetime.'
-    },
-    '2017': {
-      badge: 'ARCHIVE LOG · 04 / 05',
-      sub: 'NAIROBI · DECEMBER 5, 2017',
-      title: 'Honored by the United Nations as a global model',
-      body: 'The United Nations Environment Programme awarded the Saihanba Afforestation Community its highest environmental honor—Champions of the Earth—in the Inspiration and Action category, recognizing it as a living blueprint for reversing land degradation.',
-      s1Label: 'UN Honor',
-      s1Val: 'Champions 2017',
-      s2Label: 'Category',
-      s2Val: 'Inspiration & Action',
-      note: 'Field Lesson: Local persistence creates international hope in the fight against desertification.'
-    },
-    'today': {
-      badge: 'ARCHIVE LOG · 05 / 05',
-      sub: 'DIVERSIFICATION · LONG-TERM RESILIENCE',
-      title: 'The “Second Creation”: richer, healthier forests',
-      body: 'Today, Saihanba holds ~500 million trees across 1.15 million+ mu (~82% forest coverage). Using LiDAR and remote sensing, modern foresters are steadily diversifying tree species and forest structure—building a climate-resilient shield for the next century.',
-      s1Label: 'Forest Coverage',
-      s1Val: '~82%',
-      s2Label: 'Total Trees',
-      s2Val: '~500 Million',
-      note: 'Field Lesson: The focus has evolved from “more trees” to “healthier, biodiverse ecosystems.”'
-    }
-  };
-
   const tlTabs = document.querySelectorAll('.tl-tab');
   const tlPanel = document.getElementById('tl-panel');
 
-  tlTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const data = ERA_DATA[tab.dataset.era];
-      if (!data || !tlPanel) return;
+  function renderEra(key) {
+    const pack = languagePack();
+    const data = (pack && pack.eras && pack.eras[key]) || I18N.en.eras[key];
+    if (!data || !tlPanel) return;
 
-      tlTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
+    setText('#era-badge', data.badge);
+    setText('#era-sub', data.sub);
+    setText('#era-title', data.title);
+    setText('#era-body', data.body);
+    setText('#era-stat-1-label', data.s1Label);
+    setText('#era-stat-1-val', data.s1Val);
+    setText('#era-stat-2-label', data.s2Label);
+    setText('#era-stat-2-val', data.s2Val);
+    setText('#era-note', data.note);
+  }
 
-      tlPanel.setAttribute('aria-labelledby', tab.id);
-      tlPanel.style.opacity = '0.35';
-      tlPanel.style.transform = 'translateY(6px)';
+  function activateEra(tab) {
+    const key = tab.dataset.era;
+    if (!I18N || !I18N.en.eras[key] || !tlPanel) return;
+    currentEraKey = key;
 
-      setTimeout(() => {
-        document.getElementById('era-badge').textContent = data.badge;
-        document.getElementById('era-sub').textContent = data.sub;
-        document.getElementById('era-title').textContent = data.title;
-        document.getElementById('era-body').textContent = data.body;
-        document.getElementById('era-stat-1-label').textContent = data.s1Label;
-        document.getElementById('era-stat-1-val').textContent = data.s1Val;
-        document.getElementById('era-stat-2-label').textContent = data.s2Label;
-        document.getElementById('era-stat-2-val').textContent = data.s2Val;
-        document.getElementById('era-note').textContent = data.note;
-
-        tlPanel.style.opacity = '1';
-        tlPanel.style.transform = 'translateY(0)';
-      }, 140);
+    tlTabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
     });
+
+    tlPanel.setAttribute('aria-labelledby', tab.id);
+    tlPanel.style.opacity = '0.35';
+    tlPanel.style.transform = 'translateY(6px)';
+
+    window.clearTimeout(eraTransition);
+    eraTransition = window.setTimeout(() => {
+      renderEra(currentEraKey);
+      tlPanel.style.opacity = '1';
+      tlPanel.style.transform = 'translateY(0)';
+    }, 140);
+  }
+
+  tlTabs.forEach((tab) => {
+    tab.addEventListener('click', () => activateEra(tab));
   });
 
   /* ---------- 6. Impact Data Switcher (Raw vs. Everyday Equivalents) ---------- */
   const modeRawBtn = document.getElementById('mode-raw');
   const modeEquivBtn = document.getElementById('mode-equiv');
 
-  const METRICS = {
-    raw: {
-      co2Val: '860,300 <span>t / yr</span>',
-      co2Desc: 'Metric tons of CO₂ absorbed annually—with cumulative verified carbon sequestration surpassing <strong>2.43 million metric tons</strong>.',
-      o2Val: '598,400 <span>t / yr</span>',
-      o2Desc: 'Metric tons of fresh oxygen released every year into northern China’s atmosphere, earning its nickname as a “green lung.”',
-      waterVal: '137M <span>m³ / yr</span>',
-      waterDesc: 'Clean water purified and conserved each year by the forest’s sponge-like root system for the Beijing–Tianjin watershed.',
-      treesVal: '~500M <span>trees</span>',
-      treesDesc: 'Planted and tended across <strong>1.15 million+ <em>mu</em></strong> (~76,700+ ha of forest inside a 93,000+ ha park landscape).',
-      note: 'All primary metrics sourced from official reports (China Daily, SCIO, People’s Daily) and UNEP documentation. Toggle “Everyday Equivalents” above to translate these figures using standard reference conversions.'
-    },
-    equiv: {
-      co2Val: '~187,000 <span>cars / yr</span>',
-      co2Desc: 'Roughly comparable to taking 187,000 typical passenger cars off the road for a full year (~4.6 metric tons CO₂/car/year EPA reference).',
-      o2Val: '~2M+ <span>people / yr</span>',
-      o2Desc: 'Roughly enough annual oxygen output to meet the basic breathing needs of over two million adults (~0.84 kg O₂/person/day reference).',
-      waterVal: '~54,800 <span>pools / yr</span>',
-      waterDesc: 'Equivalent to filling roughly 54,800 standard Olympic swimming pools (2,500 m³ each) with purified freshwater every single year.',
-      treesVal: '~107,000 <span>fields</span>',
-      treesDesc: '76,700+ hectares of dense forest equals roughly 107,000 international football (soccer) pitches (~0.714 ha each) woven into one living canopy.',
-      note: 'Note: Everyday equivalents are illustrative conversions based on standard reference units (EPA avg car, 2,500 m³ Olympic pool, 0.714 ha pitch) to aid international audiences.'
-    }
-  };
-
-  function setMetricMode(mode) {
-    const m = METRICS[mode];
+  function renderMetricMode() {
+    const pack = languagePack();
+    const metrics = (pack && pack.metrics) || I18N.en.metrics;
+    const m = metrics[currentMetricMode] || I18N.en.metrics[currentMetricMode];
     if (!m) return;
 
-    const isRaw = mode === 'raw';
-    modeRawBtn.classList.toggle('active', isRaw);
-    modeRawBtn.setAttribute('aria-pressed', String(isRaw));
-    modeEquivBtn.classList.toggle('active', !isRaw);
-    modeEquivBtn.setAttribute('aria-pressed', String(!isRaw));
+    const isRaw = currentMetricMode === 'raw';
+    if (modeRawBtn) {
+      modeRawBtn.classList.toggle('active', isRaw);
+      modeRawBtn.setAttribute('aria-pressed', String(isRaw));
+    }
+    if (modeEquivBtn) {
+      modeEquivBtn.classList.toggle('active', !isRaw);
+      modeEquivBtn.setAttribute('aria-pressed', String(!isRaw));
+    }
 
-    document.getElementById('val-co2').innerHTML = m.co2Val;
-    document.getElementById('desc-co2').innerHTML = m.co2Desc;
-    document.getElementById('val-o2').innerHTML = m.o2Val;
-    document.getElementById('desc-o2').innerHTML = m.o2Desc;
-    document.getElementById('val-water').innerHTML = m.waterVal;
-    document.getElementById('desc-water').innerHTML = m.waterDesc;
-    document.getElementById('val-trees').innerHTML = m.treesVal;
-    document.getElementById('desc-trees').innerHTML = m.treesDesc;
-    document.getElementById('equiv-disclaimer').textContent = m.note;
+    setHtml('#val-co2', m.co2Val);
+    setHtml('#desc-co2', m.co2Desc);
+    setHtml('#val-o2', m.o2Val);
+    setHtml('#desc-o2', m.o2Desc);
+    setHtml('#val-water', m.waterVal);
+    setHtml('#desc-water', m.waterDesc);
+    setHtml('#val-trees', m.treesVal);
+    setHtml('#desc-trees', m.treesDesc);
+    setText('#equiv-disclaimer', m.note);
+  }
+
+  function setMetricMode(mode) {
+    if (!I18N || !I18N.en.metrics[mode]) return;
+    currentMetricMode = mode;
+    renderMetricMode();
   }
 
   if (modeRawBtn && modeEquivBtn) {
@@ -355,4 +371,52 @@
       masterGain.gain.setTargetAtTime(isPlaying ? 0.55 : 0.0, now, 0.35);
     });
   }
+
+  /* ---------- 9. Language Switch (EN default / 中文) ---------- */
+  const langBtns = document.querySelectorAll('.lang-btn');
+
+  function updateLanguageButtons() {
+    langBtns.forEach((btn) => {
+      const active = btn.dataset.lang === currentLang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function refreshLanguage() {
+    translateStaticContent();
+    updateLanguageButtons();
+    renderWindMode();
+    renderEra(currentEraKey);
+    renderMetricMode();
+  }
+
+  function setLanguage(lang, options = {}) {
+    if (!I18N || !SUPPORTED_LANGS.includes(lang)) lang = 'en';
+    currentLang = lang;
+
+    if (options.persist !== false) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, lang);
+      } catch (err) {
+        /* The switch still works for this visit even if storage is blocked. */
+      }
+    }
+
+    // Complete a pending timeline transition immediately in the new language.
+    window.clearTimeout(eraTransition);
+    if (tlPanel) {
+      tlPanel.style.opacity = '1';
+      tlPanel.style.transform = 'translateY(0)';
+    }
+
+    refreshLanguage();
+  }
+
+  langBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+
+  // English is the initial language for a first visit; an explicit choice is remembered.
+  refreshLanguage();
 })();
